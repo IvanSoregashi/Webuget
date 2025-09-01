@@ -16,6 +16,13 @@ build:
   stage: build
   extends: .default_runners
   script:
+    - pwd
+    - whoami
+    - docker version
+    - docker compose version || true
+    - command -v docker-compose || true
+    - ls -l /usr/lib/docker/cli-plugins || true
+    - ls -l /usr/libexec/docker/cli-plugins || true
     - docker compose build
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
