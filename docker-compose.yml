@@ -1,0 +1,10 @@
+services:
+  webuget:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: webuget:local
+    container_name: webuget
+    restart: unless-stopped
+    ports:
+      - 80:80

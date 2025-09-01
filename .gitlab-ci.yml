@@ -1,0 +1,33 @@
+stages:
+  - build
+  - deploy
+
+variables:
+  DOCKER_BUILDKIT: 1
+  COMPOSE_DOCKER_CLI_BUILD: 1
+  COMPOSE_FILE: docker-compose.yml
+  COMPOSE_PROJECT_NAME: webuget
+
+.default_runners:
+  tags:
+    - deploy
+
+build:
+  stage: build
+  extends: .default_runners
+  script:
+    - docker compose build
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+deploy:
+  stage: deploy
+  extends: .default_runners
+  needs:
+    - build
+  script:
+    - docker compose up -d --remove-orphans
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  environment:
+    name: production

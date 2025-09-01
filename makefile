@@ -1,4 +1,8 @@
 
+install:
+	uv sync
+	pre-commit install
+
 lint:
 	uv run ruff check --fix
 	uv run ruff format
