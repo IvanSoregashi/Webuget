@@ -16,15 +16,8 @@ build:
   stage: build
   extends: .default_runners
   script:
-    - pwd
-    - whoami
-    - ls -l /var/run/docker.sock
-    - stat -c '%g' /var/run/docker.sock
     - id
-    - id gitlab-runner
     - groups
-    - docker version
-    - docker compose version
     - docker compose build
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
