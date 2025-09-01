@@ -16,8 +16,6 @@ build:
   stage: build
   extends: .default_runners
   script:
-    - id
-    - groups
     - docker compose build
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
