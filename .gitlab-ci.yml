@@ -18,11 +18,13 @@ build:
   script:
     - pwd
     - whoami
+    - ls -l /var/run/docker.sock
+    - stat -c '%g' /var/run/docker.sock
+    - id
+    - id gitlab-runner
+    - groups
     - docker version
-    - docker compose version || true
-    - command -v docker-compose || true
-    - ls -l /usr/lib/docker/cli-plugins || true
-    - ls -l /usr/libexec/docker/cli-plugins || true
+    - docker compose version
     - docker compose build
   rules:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
