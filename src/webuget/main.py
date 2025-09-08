@@ -2,8 +2,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 import structlog
 
-from webuget.routers import health
-from webuget.config.logging import setup_logging
+from src.webuget.routers import health
+from src.webuget.config.logging import setup_logging
 
 setup_logging()
 logger = structlog.get_logger(__name__)
