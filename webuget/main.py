@@ -1,9 +1,10 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 import structlog
+from webuget.version import __version__
 
-from src.webuget.routers import health
-from src.webuget.config.logging import setup_logging
+from webuget.routers import health
+from webuget.config.logging import setup_logging
 
 setup_logging()
 logger = structlog.get_logger(__name__)
@@ -12,6 +13,7 @@ logger = structlog.get_logger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logger.info("Starting up...")
+
     yield
     logger.info("Shutting down...")
 
@@ -20,6 +22,7 @@ app = FastAPI(
     title="webuget",
     description="Webuget is a web application for managing your assets",
     lifespan=lifespan,
+    version=__version__,
 )
 
 

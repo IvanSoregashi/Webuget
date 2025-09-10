@@ -2,6 +2,7 @@ from fastapi import APIRouter, HTTPException
 import structlog
 from datetime import datetime
 
+
 logger = structlog.get_logger(__name__)
 
 router = APIRouter()
